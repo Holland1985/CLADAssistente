@@ -1,0 +1,45 @@
+## Interface: 16001
+## Title: CLAD Assistente
+## Notes: Assistente de coleta, alfaiataria, alquimia e pesca: onde farmar ervas, minérios, couro e panos, perícia exigida no tooltip do minimapa e do mundo, a rota mais barata para subir Alfaiataria e Alquimia, como treinar e subir Pesca, o NPC certo para o seu personagem com rota no TomTom, o que dá lucro e o preço na Casa de Leilões. Criado por CLAD Holland.
+## Author: CLAD Holland
+## Version: 1.5.0
+## X-License: GPL-3.0
+## X-Website: https://github.com/Holland1985/CLADAssistente
+## IconTexture: Interface\Icons\Trade_Herbalism
+## AddonCompartmentFunc: CLADAssistente_OnAddonCompartmentClick
+## SavedVariables: CLADAssistenteDB, CLADAssistenteLog
+
+Log.lua
+
+Libs\LibStub\LibStub.lua
+Libs\CallbackHandler-1.0\CallbackHandler-1.0.lua
+Libs\LibDataBroker-1.1\LibDataBroker-1.1.lua
+Libs\LibDBIcon-1.0\LibDBIcon-1.0.lua
+
+Core.lua
+Data\Zones.lua
+Data\Items.lua
+Data\Nodes.lua
+Data\Spawns.lua
+Data\Leather.lua
+Data\Cloth.lua
+Data\Recipes1.lua
+Data\Recipes2.lua
+Data\Recipes3.lua
+Data\Recipes4.lua
+Data\Recipes5.lua
+Data\Tailoring.lua
+Data\Alchemy.lua
+Data\Fishing.lua
+Professions.lua
+Recipes.lua
+Prices.lua
+Tailoring.lua
+Fishing.lua
+Learn.lua
+Farm.lua
+Tooltip.lua
+UI.lua
+FishingUI.lua
+Minimap.lua
+Diag.lua
