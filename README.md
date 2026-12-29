@@ -11,10 +11,10 @@ Criado por **CLAD Holland**.
 
 | | |
 |---|---|
-| Versão | 1.5.0 (em desenvolvimento) |
+| Versão | 1.6.0 (em desenvolvimento) |
 | Cliente | WoW Forever (Interface 16001) |
 | Idioma | Português do Brasil, com os nomes de itens, zonas e NPCs em inglês |
-| Profissões | Herborismo, Mineração, Esfolamento, Alfaiataria, Alquimia e Pesca |
+| Profissões | Herborismo, Mineração, Esfolamento, Alfaiataria, Alquimia, Ferraria e Pesca |
 | Licença | GPL-3.0 |
 
 ## O que ele responde
@@ -34,6 +34,7 @@ Criado por **CLAD Holland**.
 | **Panos** | De que criaturas cai cada pano e em que zonas cai mais |
 | **Alfaiataria** | Rota de 1 a 300, o que sobe mais barato, o que dá lucro e as 415 receitas |
 | **Alquimia** | O mesmo para as 181 receitas de Alquimia, com recargas e óleos |
+| **Ferraria** | O mesmo para as 431 receitas de Ferraria, com quem ensina ou vende cada plano e a especialização que ele pede |
 | **Pesca** | Treinos, a isca certa para cada passo, zonas, 28 peixes, varas e o concurso de domingo |
 
 ### Alfaiataria
@@ -44,6 +45,10 @@ Criado por **CLAD Holland**.
 
 ![Aba Alquimia: a rota de 1 a 300 e a ficha de uma poção](docs/alquimia.jpg)
 
+### Ferraria
+
+![Aba Ferraria: a rota de 1 a 300 e a ficha do passo atual, com o treinador e o custo](docs/ferraria.jpg)
+
 ### Pesca
 
 ![Aba Pesca: o passo atual, a isca certa e os lugares para pescar](docs/pesca.jpg)
@@ -52,7 +57,7 @@ Criado por **CLAD Holland**.
 
 ![Aba Panos: as zonas e criaturas que mais dão cada pano](docs/panos.jpg)
 
-<sub>Imagens da versão 1.5.0 montadas fora do jogo, num cliente simulado que usa as artes do WoW Forever. O personagem é de exemplo e os preços mudam de reino para reino.</sub>
+<sub>Imagens da versão 1.6.0 montadas fora do jogo, num cliente simulado que usa as artes do WoW Forever. O personagem é de exemplo e os preços mudam de reino para reino.</sub>
 
 ## Também faz
 
@@ -62,7 +67,7 @@ Criado por **CLAD Holland**.
 
 ## Instalação
 
-1. Baixe o `CLADAssistente-1.5.0.zip` em [Releases](https://github.com/Holland1985/CLADAssistente/releases).
+1. Baixe o `CLADAssistente-1.6.0.zip` em [Releases](https://github.com/Holland1985/CLADAssistente/releases).
 2. Extraia o arquivo dentro de `World of Warcraft\_forever_\Interface\AddOns`. O resultado deve ser `AddOns\CLADAssistente\CLADAssistente.toc`.
 3. Se o jogo estava aberto, feche-o por completo e abra de novo: um `/reload` não carrega arquivos novos.
 
@@ -85,7 +90,7 @@ O TomTom é opcional, mas recomendado para a seta das rotas.
 | Comando | O que faz |
 |---|---|
 | `/clad` | abre ou fecha a janela |
-| `/clad panos`, `alfaiataria`, `alquimia`, `pesca` | abre direto na aba |
+| `/clad panos`, `alfaiataria`, `alquimia`, `ferraria`, `pesca` | abre direto na aba |
 | `/clad precos` | atualiza os preços, com a Casa de Leilões aberta |
 | `/clad tooltip` | liga ou desliga as linhas nos nós e criaturas |
 | `/clad itens` | liga ou desliga o preço e a origem no tooltip dos itens |
@@ -96,24 +101,25 @@ A lista completa e a explicação de cada conta estão no [manual](LEIAME.md).
 
 ## Situação do desenvolvimento
 
-**Já testado no jogo** (até a versão 1.4.1, em sessões de até 5 horas, sem erros do addon):
+**Já testado no jogo** (até a versão 1.5.0, em sessões de até 5 horas, sem erros do addon):
 
 - leitura das profissões, coleta, saque e tooltips;
 - reconhecimento das ervas no minimapa pela posição;
 - busca de preços na Casa de Leilões;
 - a recomendação de NPC por raça e facção;
-- o autoteste, que passa por todas as abas (413 de 413 passos).
+- a janela nova da versão 1.5.0, com todas as artes encontradas no jogo;
+- o autoteste, que passa por todas as abas (414 de 414 passos).
 
 **Ainda não testado no jogo:**
 
-- a janela nova da versão 1.5.0, testada só num cliente simulado;
+- a aba Ferraria, da versão 1.6.0, testada só num cliente simulado;
 - o clique que cria a rota no TomTom, também só simulado.
 
 **Limites conhecidos:**
 
 - O jogo esconde dos addons o nome dos pontos do minimapa. O CLAD Assistente os reconhece pela posição, então um ponto que não está na base não mostra a linha.
 - As faixas de nível dos couros são aproximadas, do Classic, e se ajustam com o que você esfola.
-- Algumas receitas de Alquimia ainda não têm a origem confirmada. A ficha avisa quando é o caso.
+- Algumas receitas de Alquimia e de Ferraria ainda não têm a origem confirmada. A ficha avisa quando é o caso.
 - Com letras muito largas, alguns textos compridos perdem o fim.
 
 ## Achou um erro?

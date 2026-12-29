@@ -15,7 +15,8 @@
 --                custo pelos precos do seu reino e onde o personagem aprende
 --                cada uma (clique no NPC: rota no TomTom);
 --   Alquimia     o mesmo para a Alquimia, com as recargas e o que cada receita
---                pede (as duas abas usam o mesmo codigo: ns.CRAFTS);
+--                pede (usa o mesmo codigo da Alfaiataria: ns.CRAFTS);
+--   Ferraria     o mesmo para a Ferraria, com quem ensina ou vende cada plano;
 --   Pesca        como treinar e subir de 1 a 300, a pericia de cada zona, os
 --                peixes e as varas e iscas (FishingUI.lua, com as pecas de
 --                ns.UI);
@@ -109,6 +110,7 @@ local ATLAS = {
 
 -- De cada profissao: o cartao, o fundo da ficha e a barra animada.
 local PROF_ART = {
+    [164] = { page = "professions-recipe-background-blacksmithing", fill = "skillbar_fill_flipbook_blacksmithing" },
     [171] = { page = "professions-recipe-background-alchemy", fill = "skillbar_fill_flipbook_alchemy" },
     [182] = { card = "profession-overview-card-herbalism", page = "professions-recipe-background-herbalism", fill = "skillbar_fill_flipbook_herbalism" },
     [186] = { card = "profession-overview-card-mining", page = "professions-recipe-background-mining", fill = "skillbar_fill_flipbook_mining" },
@@ -117,14 +119,15 @@ local PROF_ART = {
     [393] = { card = "profession-overview-card-skinning", page = "professions-recipe-background-skinning", fill = "skillbar_fill_flipbook_skinning" },
 }
 
--- O quadro de cada aba: uma pintura das telas de carregamento do Forever (numero
--- do arquivo; todas tem 2992x1684) e a altura do recorte (0 = topo da pintura).
+-- O quadro de cada aba: uma pintura das telas de carregamento do jogo (numero do
+-- arquivo; todas tem 2992x1684) e a altura do recorte (0 = topo da pintura).
 local PAINTINGS = {
     farm = { 7963777, 0.40 }, -- a escavacao
     res = { 7950679, 0.36 }, -- Zephras Isle
     cloth = { 7963782, 0.50 }, -- as ruinas de Lordaeron
     tail = { 7963775, 0.38 }, -- Dalaran
     alch = { 7963781, 0.42 }, -- a antiga Ironforge
+    smith = { 4691725, 0.42 }, -- o metal derretido de Neltharus
     fish = { 7963776, 0.17 }, -- o mar dos Reinos do Leste
     opt = { 7963779, 0.36 }, -- Kalimdor
 }
@@ -1554,6 +1557,10 @@ local function AddWhereToLearn(lines, r, known)
             Para(lines, format("Só a %s tem vendedor d%s: %s, %s.", FACTION_NAMES[npc[5]], ns.CraftOf(r.id).this, npc[1],
                 ns.NpcPlace(npc)), { sub = true })
         end
+        local other = not npc and ns.OtherFactionQuest(r.id, who)
+        if other then
+            Para(lines, format("A missão é só da %s. O plano não se vincula: procure na Casa de Leilões.", FACTION_NAMES[other]), { sub = true })
+        end
         return
     end
     WhereHeader(lines, "Onde aprender", who, groups)
@@ -1856,7 +1863,7 @@ local function RefreshCloth()
 end
 
 ----------------------------------------------------------------------
--- Abas "Alfaiataria" e "Alquimia": o mesmo codigo, com a ficha do oficio
+-- Abas "Alfaiataria", "Alquimia" e "Ferraria": o mesmo codigo, com a ficha do oficio
 -- (ns.CRAFTS, Tailoring.lua). As opcoes e as pecas da janela tem o nome da ficha
 -- na frente: o.tailMode, o.alchSel, f.tailList, f.alchDetail...
 ----------------------------------------------------------------------
@@ -2208,7 +2215,7 @@ local function BuildRecipeDetail(lines, c, r, skill, stepIndex)
             L(lines, { text = "Custo por ponto de perícia agora", indent = 1,
                 right = net / chance <= 0 and MoneyDiff(-net / chance) or ns.Money(net / chance),
                 tipTitle = "Custo por ponto",
-                tip = "Custo dos materiais menos o que sobra (rolos e óleos pelo preço do leilão; o resto pelo que o vendedor paga), dividido pela chance de subir." })
+                tip = "Custo dos materiais menos o que sobra (rolos, óleos e pedras de amolar pelo preço do leilão; o resto pelo que o vendedor paga), dividido pela chance de subir." })
         end
         if #ns.UsesOf(r.out) > 0 then AddUses(lines, r.out) end
     end
@@ -2360,7 +2367,7 @@ local function CreateOptions(f)
         "|cffffd200Como usar|r",
         "Ligue \"Rastrear Ervas\" ou \"Encontrar Minerais\" no minimapa e passe o mouse no ponto dourado: o tooltip mostra a perícia exigida na cor da dificuldade (laranja sempre sobe, amarelo quase sempre, verde às vezes, cinza nunca).",
         "Onde farmar: os mapas com mais pontos onde PODEM nascer recursos que ainda sobem a sua perícia; clique num deles para ver os pontos no mapa. Recursos: o que cada nó dá, onde encontrar, o preço e o que dá para criar (" .. CHECK .. " = receita que você conhece).",
-        "Panos: de que criaturas cai cada pano e onde. Alfaiataria e Alquimia: a rota barata de 1 a 300 e o que dá lucro no leilão. Pesca: como treinar, onde pescar em cada perícia, a isca certa e os peixes que valem mais. Clique num treinador, vendedor ou lugar (os da sua raça e facção vêm primeiro): a seta do TomTom aponta o caminho.",
+        "Panos: de que criaturas cai cada pano e onde. Alfaiataria, Alquimia e Ferraria: a rota barata de 1 a 300 e o que dá lucro no leilão. Pesca: como treinar, onde pescar em cada perícia, a isca certa e os peixes que valem mais. Clique num treinador, vendedor ou lugar (os da sua raça e facção vêm primeiro): a seta do TomTom aponta o caminho.",
         " ",
         "|cffffd200Preços|r",
         "O addon guarda os preços sempre que você usa a Casa de Leilões (buscas, listas e varreduras de outros addons) e o preço dos materiais que você vê nos vendedores. O botão Atualizar preços (ou /clad precos) pede ao jogo o preço de todos os materiais.",
@@ -2369,7 +2376,7 @@ local function CreateOptions(f)
         "O que vem de cada nó e onde você coletou; onde você pegou cada pano e cada peixe; as receitas que ele ainda não conhecia.",
         " ",
         "|cffffd200Fontes|r",
-        "Pontos de spawn e de pesca: GatherLite (Wuild, licença MIT). Perícias, nós, receitas e drops de pano: Wowhead Forever. Materiais: tabelas do jogo (wago.tools). Rotas: Wowhead, Method, Timesaver, Conquest Capped, WoW-Professions, GamingCy, RankedBoost, Guided, Space4Games e Warcraft Tavern. NPCs: QuestieDB (GPL-3.0). Barcos e zepelins: OpenMap (licença MIT). Níveis das zonas: Warcraft Wiki.",
+        "Pontos de spawn e de pesca: GatherLite (Wuild, licença MIT). Perícias, nós, receitas e drops de pano: Wowhead Forever. Materiais: tabelas do jogo (wago.tools). Rotas: Wowhead, Method, Timesaver, Conquest Capped, WoW-Professions, GamingCy, RankedBoost, Guided, Space4Games, Classic WoW Forever, Mythras, How2Gold e Warcraft Tavern. NPCs: QuestieDB (GPL-3.0). Barcos e zepelins: OpenMap (licença MIT). Níveis das zonas: Warcraft Wiki.",
         "Comandos: /clad ajuda      Criado por |cffffffffCLAD Holland|r",
     }, "\n"))
     page:Hide()
@@ -2391,6 +2398,8 @@ local TABS = {
         about = "A rota barata de 1 a 300 e o que dá lucro na Casa de Leilões" },
     { key = "alch", label = "Alquimia", icon = "Interface\\Icons\\Trade_Alchemy",
         about = "A rota barata de 1 a 300, as recargas e o que dá lucro na Casa de Leilões" },
+    { key = "smith", label = "Ferraria", icon = "Interface\\Icons\\Trade_BlackSmithing",
+        about = "A rota barata de 1 a 300, quem ensina cada plano e o que dá lucro na Casa de Leilões" },
     { key = "fish", label = "Pesca", icon = "Interface\\Icons\\Trade_Fishing",
         about = "Como treinar, onde pescar em cada perícia e a isca certa" },
     { key = "opt", label = "Opções", icon = "Interface\\Icons\\INV_Misc_Gear_01",
@@ -2626,12 +2635,16 @@ local function CreateMainFrame()
     f.clothList:SetPoint("TOPLEFT", cloth, "TOPLEFT", PAD, clothTop)
     f.clothDetail = DetailPanel(cloth, 197)
 
-    -- Alfaiataria e Alquimia
+    -- Alfaiataria, Alquimia e Ferraria (sem o arquivo de dados, que so carrega
+    -- reiniciando o jogo: um aviso)
     for _, key in ipairs(ns.CRAFT_ORDER) do CreateCraftPage(f, ns.CRAFTS[key]) end
-    if not f.alch then
-        f.alch = Page(f)
-        f.alchWarning = Label(f.alch, "GameFontHighlight", PAD, CONTENT_TOP - 6, FRAME_W - 2 * PAD)
-        f.alchWarning:SetText("A aba Alquimia é nova: feche o jogo por completo e abra de novo para ela carregar. (O /reload não carrega arquivos novos.)")
+    for _, new in ipairs({ { "alch", "Alquimia" }, { "smith", "Ferraria" } }) do
+        if not f[new[1]] then
+            f[new[1]] = Page(f)
+            local warning = Label(f[new[1]], "GameFontHighlight", PAD, CONTENT_TOP - 6, FRAME_W - 2 * PAD)
+            f[new[1] .. "Warning"] = warning
+            warning:SetText("A aba " .. new[2] .. " é nova: feche o jogo por completo e abra de novo para ela carregar. (O /reload não carrega arquivos novos.)")
+        end
     end
 
     -- Pesca (arquivos novos: antes de reiniciar o jogo eles nao existem)
@@ -2663,7 +2676,7 @@ local function CreateMainFrame()
     f.scanButton:SetPoint("RIGHT", foot, "RIGHT", -PAD, 0)
     f.scanButton:SetScript("OnClick", function() ns.ScanPrices(true) end)
     f.scanButton:SetScript("OnEnter", function(self)
-        ShowTip(self, "Atualizar preços", "Com a Casa de Leilões aberta, pede ao jogo o menor preço dos materiais de coleta, das barras, dos panos e rolos e, se você tem Alfaiataria, Alquimia ou Pesca, dos materiais, peixes e produtos delas.")
+        ShowTip(self, "Atualizar preços", "Com a Casa de Leilões aberta, pede ao jogo o menor preço dos materiais de coleta, das barras, dos panos e rolos e, se você tem Alfaiataria, Alquimia, Ferraria ou Pesca, dos materiais, peixes e produtos delas.")
     end)
     f.scanButton:SetScript("OnLeave", HideTip)
     local hint = foot:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
@@ -2698,7 +2711,7 @@ function ns.Refresh(force)
         RefreshResources()
     elseif tab == "cloth" then
         RefreshCloth()
-    elseif tab == "tail" or tab == "alch" then
+    elseif tab == "tail" or tab == "alch" or tab == "smith" then
         if ns.CRAFTS[tab] then RefreshCraft(ns.CRAFTS[tab]) end
     elseif tab == "fish" then
         if ns.RefreshFishing then ns.RefreshFishing(frame) end

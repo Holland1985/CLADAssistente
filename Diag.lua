@@ -131,6 +131,7 @@ function ns.Diagnose(reason)
         cloth = #(ns.CLOTH or {}), learnedCloth = Count(learned.cloth), learnedClothMobs = Count(learned.mobNames),
         vendorPrices = Count(ns.db.vendor), tailorRecipes = #ns.RecipesOf(197), tailorNpcs = Count(ns.TAILOR_NPCS),
         alchemyRecipes = #ns.RecipesOf(171), alchemyNpcs = Count(ns.ALCHEMY_NPCS or {}),
+        smithRecipes = #ns.RecipesOf(164), smithNpcs = Count(ns.BLACKSMITH_NPCS or {}),
         fishNpcs = Count(ns.FISH_NPCS), learnedFish = Count(learned.fish), fishRanks = Count(ns.CharDB().fishRank),
         learnedSpots = (function()
             local n = 0
@@ -169,7 +170,7 @@ local testTip
 -- quando o jogador a abre, elas voltam ao que eram (ns.PauseSelfTest) e o teste
 -- espera a janela fechar.
 local KEEP = { "tab", "farmProf", "filter", "selected", "onlyMine", "clothSel", "tailMode", "tailSel", "tailOnlyKnown",
-    "alchMode", "alchSel", "alchOnlyKnown", "fishMode", "fishSel", "fishAuto" }
+    "alchMode", "alchSel", "alchOnlyKnown", "smithMode", "smithSel", "smithOnlyKnown", "fishMode", "fishSel", "fishAuto" }
 local giveBack
 
 function ns.PauseSelfTest()
@@ -512,6 +513,27 @@ function ns.SelfTest(manual)
             expect(not ns.FromTrainer(17187), "Transmute: Arcanite não é de treinador")
         end)
     end
+    if ns.CRAFTS.smith then
+        step("ferraria: receitas", function()
+            local c = ns.CRAFTS.smith
+            local n, unknown = #ns.CraftRecipes(c), 0
+            for _, r in ipairs(ns.CraftRecipes(c)) do
+                local s = ns.RecipeSource(r.id)
+                expect(s or (ns.db.learned.recipes or {})[r.id], "sem origem: " .. r.id)
+                if s and next(s.codes) == nil and r.skill > 1 then unknown = unknown + 1 end
+            end
+            Note(format("%d receitas, %d de origem desconhecida", n, unknown))
+            expect(n >= 431, "receitas de Ferraria: " .. n)
+            expect(ns.FromTrainer(2660), "Rough Sharpening Stone devia vir com a profissão")
+            expect(not ns.FromTrainer(16729), "Lionheart Helm não é de treinador")
+        end)
+        step("ferraria: pedras de amolar pelo custo de fazer", function()
+            for stone, spell in pairs({ [3470] = 3320, [3478] = 3326, [3486] = 3337, [7966] = 9920, [12644] = 16639 }) do
+                local r = ns.Recipe(spell)
+                expect(ns.OIL_FROM[stone] == spell and r and r.out == stone, "pedra " .. stone)
+            end
+        end)
+    end
 
     -- onde aprender e rota
     step("onde aprender: o seu personagem", function()
@@ -533,8 +555,14 @@ function ns.SelfTest(manual)
             Orc = "Horde", Scourge = "Horde", Tauren = "Horde", Troll = "Horde" }
         for race, faction in pairs(races) do
             for _, c in pairs(ns.CRAFTS) do
-                local o = ns.WhereToTrain(c, 1, { faction = faction, homes = ns.RACE_HOMES[race] or {}, level = 10 }).list[1]
-                expect(o and o.home, c.name .. ": " .. race .. " não ficou na cidade dela")
+                local homes, there = ns.RACE_HOMES[race] or {}, false
+                for id in pairs(c.trainers) do
+                    local npc = c.npcs[id]
+                    for _, home in ipairs(homes) do there = there or npc and npc[2] == home end
+                end
+                -- (Darnassus nao tem treinador de Ferraria)
+                local o = ns.WhereToTrain(c, 1, { faction = faction, homes = homes, level = 10 }).list[1]
+                expect(o and (o.home or not there), c.name .. ": " .. race .. " não ficou na cidade dela")
             end
         end
     end)
@@ -631,6 +659,8 @@ function ns.SelfTest(manual)
         tail = { 2385, 18401, 1257013, 435610, 26403, 3869, 1301532, 1301540, 1229504, 1263425 },
         alch = { 1245250, 2329, 7837, 3452, 15833, 1244645, 4508, 1230564, 7259, 17554, 11459, 1250777, 17559, 25146, 17632,
             17635, 17571, 17557, 11452, 11456, 3454, 1293559, 24266, 1277779 },
+        smith = { 2660, 2662, 3320, 9961, 9974, 10003, 3321, 9957, 9980, 16649, 1302598, 1252357, 27586, 1252355, 11643,
+            7224, 16742, 21161, 1301421, 1317963, 28242, 11454, 1263041, 1252347 },
     }
     for _, key in ipairs(ns.CRAFT_ORDER) do
         local c = ns.CRAFTS[key]
@@ -659,12 +689,14 @@ function ns.SelfTest(manual)
             end
         end
     end
-    if not ns.CRAFTS.alch then
-        step("alquimia: arquivo novo", function()
-            Note("ainda não carregado: falta fechar e abrir o jogo")
-            o.tab = "alch"
-            ns.Refresh(true)
-        end)
+    for key, name in pairs({ alch = "alquimia", smith = "ferraria" }) do
+        if not ns.CRAFTS[key] then
+            step(name .. ": arquivo novo", function()
+                Note("ainda não carregado: falta fechar e abrir o jogo")
+                o.tab = key
+                ns.Refresh(true)
+            end)
+        end
     end
 
     -- pesca

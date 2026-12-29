@@ -1,5 +1,5 @@
 -- CLAD Assistente: assistente de coleta (ervas, minerios, couro e panos), de
--- Alfaiataria, Alquimia e Pesca para o WoW Forever. Criado por CLAD Holland.
+-- Alfaiataria, Alquimia, Ferraria e Pesca para o WoW Forever. Criado por CLAD Holland.
 --
 -- O que faz:
 --   * le as profissoes de coleta do personagem (Herborismo, Mineracao,
@@ -15,6 +15,8 @@
 --     rota ate ele na seta do TomTom;
 --   * Alquimia: o mesmo guia, com as recargas das transmutacoes e o que cada
 --     receita pede (aba "Alquimia");
+--   * Ferraria: o mesmo guia, com quem ensina ou vende cada plano (aba
+--     "Ferraria");
 --   * Pesca: como treinar cada nivel, onde pescar e com que isca em cada
 --     pericia, os peixes (preco, uso e hora) e as varas (aba "Pesca");
 --   * no tooltip do ponto dourado do minimapa, do no no mundo e da criatura
@@ -38,7 +40,7 @@ local DEFAULTS = {
     tooltipItems = true,  -- preco e origem no tooltip de itens
     autoScan = true,      -- atualizar os precos ao abrir a Casa de Leiloes
     scanEvery = 900,      -- s: intervalo minimo entre atualizacoes automaticas
-    tab = "farm",         -- aba aberta: farm (Onde farmar), res (Recursos), cloth (Panos), tail (Alfaiataria), alch (Alquimia), fish (Pesca), opt
+    tab = "farm",         -- aba aberta: farm (Onde farmar), res (Recursos), cloth (Panos), tail (Alfaiataria), alch (Alquimia), smith (Ferraria), fish (Pesca), opt
     farmProf = nil,       -- profissao escolhida em "Onde farmar"
     filter = "all",       -- filtro da lista de recursos: all, herb, ore, skin
     onlyMine = false,     -- lista so com o que o personagem ja coleta
@@ -50,6 +52,9 @@ local DEFAULTS = {
     alchMode = "route",   -- o mesmo da aba Alquimia
     alchSel = nil,
     alchOnlyKnown = false,
+    smithMode = "route",  -- o mesmo da aba Ferraria
+    smithSel = nil,
+    smithOnlyKnown = false,
     fishMode = "route",   -- lista da aba Pesca: route, zones, fish, gear
     fishSel = nil,        -- ficha aberta na aba Pesca ("step:n", "train:n", "zone:mapa", "fish:item", "gear:item"...)
     fishAuto = nil,       -- o passo ou treino que a rota de Pesca escolheu sozinha por ultimo
@@ -970,6 +975,7 @@ local function Help()
     print("  /clad panos  -  abre a aba Panos (onde farmar cada pano)")
     print("  /clad alfaiataria  -  abre a aba Alfaiataria (rota, custo e lucro)")
     print("  /clad alquimia  -  abre a aba Alquimia (rota, custo e lucro)")
+    print("  /clad ferraria  -  abre a aba Ferraria (rota, custo e lucro)")
     print("  /clad pesca  -  abre a aba Pesca (como treinar, onde pescar, peixes e iscas)")
     print("  /clad precos  -  atualiza os preços dos materiais (com a Casa de Leilões aberta)")
     print("  /clad auto  -  liga/desliga a atualização de preços ao abrir a Casa de Leilões")
@@ -1052,6 +1058,8 @@ local function Slash(msg)
         if ns.ShowTab then ns.ShowTab("tail") end
     elseif cmd == "alquimia" or cmd == "alquimista" or cmd == "alchemy" then
         if ns.ShowTab then ns.ShowTab("alch") end
+    elseif cmd == "ferraria" or cmd == "ferreiro" or cmd == "blacksmithing" then
+        if ns.ShowTab then ns.ShowTab("smith") end
     elseif cmd == "pesca" or cmd == "pescar" or cmd == "fishing" then
         if ns.ShowTab then ns.ShowTab("fish") end
     elseif cmd == "precos" or cmd == "preços" or cmd == "preco" or cmd == "preço" or cmd == "scan" then

@@ -244,8 +244,8 @@ local function SortOrder()
 end
 
 -- Os materiais de coleta (com os panos), as barras fundidas deles, os rolos
--- de pano e, para quem tem Alfaiataria, Alquimia ou Pesca, os materiais, peixes
--- e produtos delas.
+-- de pano e, para quem tem Alfaiataria, Alquimia, Ferraria ou Pesca, os
+-- materiais, peixes e produtos delas.
 function ns.ScanList()
     local list, seen = {}, {}
     local function add(id)
@@ -377,7 +377,8 @@ end
 ----------------------------------------------------------------------
 
 -- Preco de compra no vendedor (cobre, por unidade): o que voce viu num
--- vendedor ou o da tabela (Data/Tailoring.lua, Data/Alchemy.lua); nil se nao e vendido.
+-- vendedor ou o da tabela (Data/Tailoring.lua, Alchemy.lua e Blacksmithing.lua);
+-- nil se nao e vendido.
 function ns.VendorPrice(itemID)
     local seen = ns.db and ns.db.vendor and tonumber(ns.db.vendor[itemID])
     if seen then return seen end

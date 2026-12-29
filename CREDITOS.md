@@ -12,7 +12,7 @@ O CLAD Assistente é software livre: você pode redistribuir e modificar nos ter
 
 ### QuestieDB / Questie
 
-Posição de NPCs, quem vende o quê e missões, em `Data/Tailoring.lua`, `Data/Alchemy.lua` e `Data/Fishing.lua`.
+Posição de NPCs, quem vende o quê e missões, em `Data/Tailoring.lua`, `Data/Alchemy.lua`, `Data/Blacksmithing.lua` e `Data/Fishing.lua`.
 
 - Projeto: <https://github.com/Questie/QuestieDB>
 - Termos: a equipe do Questie aceita que se copie do repositório nos termos da GPLv3, e é por isso que este addon também usa a GPLv3. Ela mesma avisa que não pode garantir o consentimento de todos os colaboradores antigos. Os detalhes estão no [LICENSE.md da QuestieDB](https://github.com/Questie/QuestieDB/blob/HEAD/LICENSE.md).
@@ -75,7 +75,7 @@ Pontos de embarque dos barcos, zepelins e dirigíveis (`Data/Zones.lua`). Licen�
 - **Wowhead Forever**: perícia e itens de cada nó, receitas, criaturas que dão pano e o que cada treinador ensina.
 - **wago.tools**: tabelas do jogo na versão 1.60.1.71619.
 - **Warcraft Wiki**: níveis das zonas e preços de vendedor.
-- **Guias de rota e de ouro**: Wowhead, Method, Timesaver, Conquest Capped, WoW-Professions, GamingCy, Guided, Space4Games, Warcraft Tavern, RankedBoost e mobalytics.
+- **Guias de rota e de ouro**: Wowhead, Method, Timesaver, Conquest Capped, WoW-Professions, GamingCy, Guided, Space4Games, Warcraft Tavern, RankedBoost, Classic WoW Forever, How2Gold, Mythras e mobalytics.
 
 O [manual](LEIAME.md#fontes-dos-dados) diz o que veio de cada fonte. Os textos das fichas foram escritos para o addon.
 

@@ -1,8 +1,8 @@
 ## Interface: 16001
 ## Title: CLAD Assistente
-## Notes: Assistente de coleta, alfaiataria, alquimia e pesca: onde farmar ervas, minérios, couro e panos, perícia exigida no tooltip do minimapa e do mundo, a rota mais barata para subir Alfaiataria e Alquimia, como treinar e subir Pesca, o NPC certo para o seu personagem com rota no TomTom, o que dá lucro e o preço na Casa de Leilões. Criado por CLAD Holland.
+## Notes: Assistente de coleta, alfaiataria, alquimia, ferraria e pesca: onde farmar ervas, minérios, couro e panos, perícia exigida no tooltip do minimapa e do mundo, a rota mais barata para subir Alfaiataria, Alquimia e Ferraria, como treinar e subir Pesca, o NPC certo para o seu personagem com rota no TomTom, o que dá lucro e o preço na Casa de Leilões. Criado por CLAD Holland.
 ## Author: CLAD Holland
-## Version: 1.5.0
+## Version: 1.6.0
 ## X-License: GPL-3.0
 ## X-Website: https://github.com/Holland1985/CLADAssistente
 ## IconTexture: Interface\Icons\Trade_Herbalism
@@ -30,6 +30,7 @@ Data\Recipes4.lua
 Data\Recipes5.lua
 Data\Tailoring.lua
 Data\Alchemy.lua
+Data\Blacksmithing.lua
 Data\Fishing.lua
 Professions.lua
 Recipes.lua

@@ -1,12 +1,12 @@
 # CLAD Assistente: manual completo
 
-Assistente de coleta, de Alfaiataria, de Alquimia e de Pesca para o WoW Forever: ervas, minérios, couro, panos e peixes. Criado por CLAD Holland.
+Assistente de coleta, de Alfaiataria, de Alquimia, de Ferraria e de Pesca para o WoW Forever: ervas, minérios, couro, panos e peixes. Criado por CLAD Holland.
 
 A apresentação está no [README.md](README.md), o que mudou em cada versão no [CHANGELOG.md](CHANGELOG.md) e as fontes e licenças no [CREDITOS.md](CREDITOS.md).
 
 ## O que faz
 
-- **Janela com as artes do jogo.** As abas ficam numa coluna à esquerda, com ícone. Cada aba tem no alto uma pintura das telas de carregamento do Forever, as fichas mostram o desenho da profissão e a perícia aparece na barra animada do jogo. As artes são pedidas ao próprio jogo: nenhuma vem com o addon.
+- **Janela com as artes do jogo.** As abas ficam numa coluna à esquerda, com ícone. Cada aba tem no alto uma pintura das telas de carregamento do jogo, as fichas mostram o desenho da profissão e a perícia aparece na barra animada do jogo. As artes são pedidas ao próprio jogo: nenhuma vem com o addon.
 - **Tooltip do minimapa e do mundo.** Com "Rastrear Ervas" ou "Encontrar Minerais" ligado, passe o mouse no ponto dourado do minimapa (ou na erva / no veio no mundo). O tooltip ganha uma linha curta com a perícia exigida, por exemplo `Herborismo 150 (faltam 15)`, na cor da dificuldade:
   - **vermelho**: ainda não dá para coletar;
   - **laranja**: a perícia sempre sobe;
@@ -57,6 +57,14 @@ A apresentação está no [README.md](README.md), o que mudou em cada versão no
   - os óleos (Blackmouth, Fire e Stonescale) pelo mais barato: comprar no leilão ou fazer com o peixe.
 
   Clique numa erva para ir à aba Recursos e num peixe para ir à aba Pesca. Quando ninguém confirmou de onde vem uma receita, a ficha diz isso.
+- **Aba "Ferraria".** O mesmo guia, para a Ferraria: **Rota** de 1 a 300 com os três treinamentos e o custo de cada passo, **Barato**, **Lucro** e **Receitas** (as 431 do Forever). Funciona também para quem ainda não tem a profissão. A ficha de cada receita mostra ainda:
+  - quem ensina, vende ou dá o plano ao seu personagem. O treino de Artesão é só com Brikk Keencraft, em Booty Bay;
+  - quanto custa o plano no vendedor, em ouro, Merchant's Favor ou outra moeda, e a reputação que ele pede;
+  - de que criaturas ele cai, quando são poucas, e se ele se vincula a quem pega (aí não vai para o leilão);
+  - o que a criação pede além dos materiais: uma bigorna, a Black Anvil, uma Master Forge, o Blacksmith Hammer na bolsa ou uma especialização (Armorsmith, Weaponsmith e as três de armas);
+  - as pedras de amolar (Rough a Dense) pelo mais barato: comprar no leilão ou fazer.
+
+  Clique num minério ou numa barra para ir à aba Recursos. Quando ninguém confirmou de onde vem um plano, a ficha diz isso.
 - **Aba "Pesca".** Como treinar e subir Pesca de 1 a 300, e o que fazer depois. Quatro listas:
   - **Rota:** abre no passo em que o seu personagem está e anda sozinha quando você treina ou muda de faixa. Mostra:
     - os quatro treinos, com quem e onde: o treinador da sua cidade até 150, o livro de Old Man Heming (Booty Bay) para passar de 150 e a missão do Nat Pagle, com os 4 peixes, para passar de 225;
@@ -79,7 +87,7 @@ A apresentação está no [README.md](README.md), o que mudou em cada versão no
   - o botão direito abre o mapa da zona;
   - o addon só mexe nos pontos que ele criou. Se você levar a seta para outro lugar, ele não a toma de volta;
   - sem o TomTom, o clique marca o lugar no mapa do próprio jogo.
-- **Preços da Casa de Leilões.** O addon guarda os preços sempre que você usa a Casa de Leilões: buscas, listas e varreduras completas feitas por outros addons. Ao abrir a Casa de Leilões, ele pede sozinho, no máximo a cada 15 minutos, o preço dos materiais de coleta, dos panos e dos rolos. Se o personagem tem Alfaiataria ou Alquimia, pede também os materiais das receitas até um pouco acima do seu nível e o que dá para vender. Se tem Pesca, pede os peixes, o que se faz com eles e o que mais vem no anzol. Dá para desligar na aba Opções. Para cada material, guarda:
+- **Preços da Casa de Leilões.** O addon guarda os preços sempre que você usa a Casa de Leilões: buscas, listas e varreduras completas feitas por outros addons. Ao abrir a Casa de Leilões, ele pede sozinho, no máximo a cada 15 minutos, o preço dos materiais de coleta, dos panos e dos rolos. Se o personagem tem Alfaiataria, Alquimia ou Ferraria, pede também os materiais das receitas até um pouco acima do seu nível e o que dá para vender. Se tem Pesca, pede os peixes, o que se faz com eles e o que mais vem no anzol. Dá para desligar na aba Opções. Para cada material, guarda:
   - o menor preço;
   - a média de mercado (os 25% mais baratos);
   - a média dos últimos 7 dias.
@@ -94,6 +102,7 @@ A apresentação está no [README.md](README.md), o que mudou em cada versão no
 | `/clad panos` | abre a aba Panos |
 | `/clad alfaiataria` | abre a aba Alfaiataria |
 | `/clad alquimia` | abre a aba Alquimia |
+| `/clad ferraria` | abre a aba Ferraria |
 | `/clad pesca` | abre a aba Pesca |
 | `/clad precos` | atualiza os preços (com a Casa de Leilões aberta) |
 | `/clad auto` | liga/desliga a atualização ao abrir a Casa de Leilões |
@@ -135,12 +144,15 @@ Botão do minimapa: o clique esquerdo abre a janela. O clique direito atualiza o
 - **Treinadores**: as páginas dos treinadores de Alfaiataria do Wowhead Forever (dezembro de 2026), com o que cada um ensina.
 - **Rota de Alquimia**: o consenso dos guias do Forever (WoW-Professions, GamingCy, Guided, Space4Games, Timesaver, Warcraft Tavern e RankedBoost, dezembro de 2026). Dois passos foram trocados por receitas mais baratas com os preços do leilão, e a rota foi conferida com as cores das receitas.
 - **Quem ensina as receitas de Alquimia e quanto custa**: RankedBoost, Method e Warcraft Wiki. Draught of Tongues, Draught of Water Walking e Revealing Draught aparecem como de treinador por falta de outra origem; ainda não confirmado.
+- **Receitas de Ferraria**: materiais, cores e o que cada uma pede vêm das tabelas do próprio jogo na versão 1.60.1.71619, lidas no wago.tools em 29 de dezembro de 2026. A lista foi comparada com a do Classic WoW Forever: ficaram de fora 10 receitas que ninguém ensina.
+- **Rota de Ferraria**: o consenso dos guias do Forever (WoW-Professions, Method, GamingCy, Timesaver, Warcraft Tavern, Classic WoW Forever e Mythras, dezembro de 2026). Onde eles divergem, ficou a opção mais barata com os preços do leilão, e a rota foi conferida com as cores das receitas.
+- **Quem ensina as receitas de Ferraria e quanto custa**: RankedBoost e Classic WoW Forever, conferidos com WoW-Professions, Method e GamingCy. De onde vêm os planos: QuestieDB e Classic WoW Forever. Nove receitas de perícia 300 e os planos dos martelos Mithril e Arcanite ainda não têm a origem confirmada.
 - **Rota de Pesca**: o consenso dos guias do Forever (Warcraft Tavern, WoW-Professions, Method, Timesaver e Guided.news). A perícia mínima e a "nada escapa" de cada zona vêm do Warcraft Tavern e do WoW-Professions. Bônus, exigências e preços das varas, iscas, livro e comidas: tabelas do próprio jogo.
 - **Lugares de pesca**: capturas anotadas por jogadores do Forever no GatherLite (Wuild, licença MIT). São bons lugares, não garantias. Ficam de fora as zonas que o banco cita sem nenhuma captura.
 - **Preço de guia (~)**: valores de outros reinos, só para dar uma ideia enquanto o addon não tem os do seu.
 - **Vendedores, missões e posição dos NPCs**: QuestieDB, o banco do Questie para o Forever, nos termos da GPLv3 (veja o [CREDITOS.md](CREDITOS.md)).
 - **Barcos, zepelins e dirigíveis**: OpenMap (Copyright (c) 2026 OpenMap contributors, licença MIT).
-- **O que dá lucro**: guias de ouro do Forever (Wowhead, Conquest Capped, mobalytics e outros), conferidos com os preços do seu reino.
+- **O que dá lucro**: guias de ouro do Forever (Wowhead, Conquest Capped, mobalytics, How2Gold e outros), conferidos com os preços do seu reino.
 - **Preço dos materiais de vendedor**: Warcraft Wiki. O addon troca pelo preço que você vir no vendedor.
 - **Níveis das zonas**: Warcraft Wiki (como no OpenMap).
 - **Faixas de nível de cada couro**: aproximadas, do Classic. O addon refina com o que você esfola.
@@ -163,7 +175,7 @@ O addon grava tudo o que é preciso para achar problemas, sem você precisar cop
   - as artes que a janela pede: se faltar alguma no jogo, o log diz qual;
   - os 81 recursos e os 11 panos;
   - os passos da rota de Alfaiataria, o treinamento e as receitas indicadas;
-  - o mesmo para a Alquimia;
+  - o mesmo para a Alquimia e a Ferraria;
   - todas as fichas da aba Pesca, a conta das iscas e a rota de 1 a 300 para as duas facções;
   - a conta da chance de subir e a rota de 1 a 300;
   - o NPC recomendado para cada raça, a posição dos NPCs e dos barcos no mapa e um ponto invisível no TomTom, tirado em seguida;

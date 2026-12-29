@@ -1,5 +1,16 @@
 # Histórico de versões
 
+## 1.6.0 (2026-12-29)
+
+- Aba **Ferraria**: rota de 1 a 300 com os três treinamentos e o custo de cada passo, o que sobe mais barato, o que dá lucro e as 431 receitas do Forever.
+- A ficha de cada receita diz quem ensina, vende ou dá o plano ao seu personagem, quanto custa, de que criaturas cai e o que a criação pede: bigorna, Master Forge, Blacksmith Hammer e especialização.
+- As pedras de amolar entram na conta pelo mais barato: comprar no leilão ou fazer.
+- Planos que se vinculam a quem pega aparecem marcados: não vão para o leilão.
+- Quando só a outra facção tem a missão de uma receita, a ficha avisa.
+- Receitas de Ferraria refeitas pelas tabelas do jogo: 2 novas, 8 da Season of Discovery removidas e as cores de 49 corrigidas.
+
+Arquivo novo: feche o jogo por completo e abra de novo. Testada só num cliente simulado, ainda não no jogo.
+
 ## 1.5.0 (2026-12-27)
 
 - Janela nova, ilustrada com as artes do próprio jogo: moldura de bronze, coluna de abas com ícones, uma pintura no alto de cada aba, barras de perícia animadas e o desenho da profissão nas fichas.
@@ -9,7 +20,7 @@
 - O autoteste confere se o jogo tem todas as artes que a janela pede.
 - Primeira versão publicada, com a licença GPL-3.0.
 
-Testada só num cliente simulado, com as artes e os mapas lidos do jogo instalado. Ainda não testada no jogo.
+No jogo: nenhum erro, 414 de 414 passos do autoteste e todas as artes encontradas.
 
 ## 1.4.1 (2026-12-25)
 

@@ -1,13 +1,13 @@
--- CLAD Assistente: os oficios com guia proprio, Alfaiataria e Alquimia - custo
--- das receitas, chance de subir a pericia, lucro na Casa de Leiloes, a rota e o
+-- CLAD Assistente: os oficios com guia proprio, Alfaiataria, Alquimia e
+-- Ferraria - custo das receitas, chance de subir a pericia, lucro na Casa de Leiloes, a rota e o
 -- NPC que ensina cada receita ao personagem.
 --
--- Cada oficio e uma ficha de ns.CRAFTS com os dados de Data/Tailoring.lua ou de
--- Data/Alchemy.lua; as funcoes recebem a ficha (c) ou a acham pela receita.
+-- Cada oficio e uma ficha de ns.CRAFTS com os dados de Data/Tailoring.lua,
+-- Data/Alchemy.lua ou Data/Blacksmithing.lua; as funcoes recebem a ficha (c) ou a acham pela receita.
 --
 -- Custo de um material: o menor entre a Casa de Leiloes (media de mercado
--- ou dos ultimos dias), o vendedor (linhas, tinturas, frascos) e, nos rolos e
--- oleos, fazer com os panos ou peixes.
+-- ou dos ultimos dias), o vendedor (linhas, tinturas, frascos) e, nos rolos,
+-- oleos e pedras de amolar, fazer com os panos, peixes ou pedras.
 -- Chance de subir a pericia (a conta usada pelos guias do Classic): laranja
 -- 100%; do amarelo ao cinza cai em linha reta,
 --   chance = (cinza - pericia) / (cinza - amarelo).
@@ -46,7 +46,20 @@ if ns.ALCHEMY_ROUTE then
         quests = ns.ALCHEMY_QUESTS, vendors = ns.ALCHEMY_VENDORS, sources = ns.ALCHEMY_SOURCES,
         prices = ns.ALCHEMY_RECIPE_PRICES, drops = ns.ALCHEMY_DROPS, needs = ns.ALCHEMY_NEEDS,
     }
-    ns.CRAFT_ORDER[2] = "alch"
+    ns.CRAFT_ORDER[#ns.CRAFT_ORDER + 1] = "alch"
+end
+-- (Data/Blacksmithing.lua, o mesmo na 1.6.0)
+if ns.BLACKSMITH_ROUTE then
+    ns.CRAFTS.smith = {
+        key = "smith", prof = 164, name = "Ferraria", icon = "Interface\\Icons\\Trade_BlackSmithing", this = "este plano",
+        route = ns.BLACKSMITH_ROUTE, training = ns.BLACKSMITH_TRAINING, notes = ns.BLACKSMITH_NOTES, gold = ns.BLACKSMITH_GOLD,
+        npcs = ns.BLACKSMITH_NPCS, trainers = ns.BLACKSMITH_TRAINERS, trainerFrom = ns.BLACKSMITH_TRAINER_FROM,
+        tiers = ns.BLACKSMITH_TIERS, skips = {}, factions = ns.BLACKSMITH_FACTION_RECIPES,
+        quests = ns.BLACKSMITH_QUESTS, vendors = ns.BLACKSMITH_VENDORS, sources = ns.BLACKSMITH_SOURCES,
+        prices = ns.BLACKSMITH_RECIPE_PRICES, drops = ns.BLACKSMITH_DROPS, needs = ns.BLACKSMITH_NEEDS,
+        bound = ns.BLACKSMITH_BOUND,
+    }
+    ns.CRAFT_ORDER[#ns.CRAFT_ORDER + 1] = "smith"
 end
 
 local craftOfProf = {}
@@ -59,7 +72,7 @@ function ns.CraftOf(spellID)
 end
 
 ----------------------------------------------------------------------
--- Como se aprende cada receita (Data/Recipes5.lua e Data/Alchemy.lua)
+-- Como se aprende cada receita (Data/Recipes5.lua, Alchemy.lua e Blacksmithing.lua)
 ----------------------------------------------------------------------
 
 local sources -- [feitico] = { codes = { [codigo] = true }, cost = cobre }
@@ -101,9 +114,11 @@ function ns.RecipeSourceText(spellID)
     local s = ns.RecipeSource(spellID)
     if not s then return nil end
     local parts = {}
+    local c = ns.CraftOf(spellID)
     for _, code in ipairs(SOURCE_ORDER) do
         if s.codes[code] then
             local text = SOURCE_NAMES[code]
+            if code == 2 and c and c.bound and c.bound[spellID] then text = "drop (vincula: não vai ao leilão)" end
             if code == 6 and s.cost and s.cost > 0 then text = text .. " (" .. ns.Money(s.cost) .. ")" end
             parts[#parts + 1] = text
         end
@@ -239,7 +254,7 @@ function ns.RecipeValue(r)
     return ah and ah * qty * (1 - AH_CUT) or nil, sell and sell * qty or nil, bop
 end
 
--- O que sobra de uma criacao, em cobre: rolos e oleos pelo preco do leilao
+-- O que sobra de uma criacao, em cobre: rolos, oleos e pedras pelo preco do leilao
 -- (voce vai usar ou vender), o resto pelo que o vendedor paga.
 function ns.RecipeResale(r)
     if not r.out then return 0 end
@@ -631,6 +646,15 @@ function ns.OtherFactionVendor(spellID, who)
     for _, id in ipairs(c and RecipeVendors(c, spellID) or {}) do
         local npc = c.npcs[id]
         if npc and npc[5] and who.faction and npc[5] ~= who.faction then return npc end
+    end
+    return nil
+end
+
+-- A outra faccao, quando so ela tem a missao que da a receita; nil se nao e o caso.
+function ns.OtherFactionQuest(spellID, who)
+    local c = ns.CraftOf(spellID)
+    for _, q in ipairs(c and RecipeQuests(c, spellID) or {}) do
+        if q.faction and who.faction and q.faction ~= who.faction then return q.faction end
     end
     return nil
 end

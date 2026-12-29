@@ -19,7 +19,7 @@ local ADDON, ns = ...
 
 -- Versao do codigo: o TOC so e relido ao abrir o jogo, entao depois de um
 -- /reload com arquivos novos o "Version" do TOC ainda e o antigo.
-ns.CODE_VERSION = "1.5.0"
+ns.CODE_VERSION = "1.6.0"
 
 local MAX_SESSIONS = 5
 local MAX_MINE = 60     -- erros diferentes do addon por sessao
